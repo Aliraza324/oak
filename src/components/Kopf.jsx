@@ -15,75 +15,71 @@ const links = [
 export default function Kopf() {
   const [auf, setAuf] = useState(false)
   return (
-    <header
-      className="sticky top-0 z-50 border-b-[10px] border-balken bg-putz"
-      onKeyDown={(e) => e.key === 'Escape' && setAuf(false)}
-    >
-      <div className="wrap flex h-16 items-center justify-between gap-3 lg:h-[4.5rem]">
-        <a href="#start" className="shrink-0 text-gruen" aria-label="Zum Eichenwald, zum Seitenanfang">
-          <Logo className="h-9 w-auto xs:h-11 lg:h-13" />
-        </a>
-        <nav aria-label="Hauptnavigation" className="hidden gap-7 lg:flex">
-          {links.map(([t, h]) => (
-            <a key={h} href={h} className="font-medium decoration-gruen decoration-3 underline-offset-8 hover:underline">
-              {t}
+    <header className="fixed inset-x-0 top-4 z-50 px-4 lg:top-6" onKeyDown={(e) => e.key === 'Escape' && setAuf(false)}>
+      <div className="mx-auto max-w-[76rem] overflow-hidden rounded-[1.9rem] bg-white/96 shadow-[0_10px_40px_-12px_rgb(15_42_31/0.35)] backdrop-blur-xl">
+        <div className="flex h-15 items-center justify-between gap-2 pr-1.5 pl-5 lg:pl-7">
+          <a href="#start" className="shrink-0 text-gruen" aria-label="Zum Eichenwald, zum Seitenanfang">
+            <Logo className="h-8 w-auto xs:h-9" />
+          </a>
+          <nav aria-label="Hauptnavigation" className="hidden lg:flex">
+            {links.map(([t, h]) => (
+              <a key={h} href={h} className="rounded-full px-3.5 py-2 text-base font-medium transition-colors duration-200 hover:bg-nebel">
+                {t}
+              </a>
+            ))}
+          </nav>
+          <div className="flex items-center gap-1">
+            <a href={haus.telLink} className="mr-3 hidden text-base font-medium whitespace-nowrap hover:text-gruen xl:block">
+              {haus.telefon}
             </a>
-          ))}
-        </nav>
-        <div className="flex items-center gap-2">
-          <a href={haus.telLink} className="mr-3 hidden font-medium whitespace-nowrap hover:underline xl:block">
-            {haus.telefon}
-          </a>
-          <a
-            href="#reservieren"
-            className="flex h-11 items-center bg-gruen px-3 font-bold whitespace-nowrap text-white transition-colors hover:bg-gruen-tief xs:px-5"
-          >
-            <span className="xs:hidden">Tisch</span>
-            <span className="hidden xs:inline">Tisch anfragen</span>
-          </a>
-          <button
-            type="button"
-            className="grid size-11 place-items-center lg:hidden"
-            aria-expanded={auf}
-            aria-controls="mobil"
-            aria-label={auf ? 'Menü schließen' : 'Menü öffnen'}
-            onClick={() => setAuf(!auf)}
-          >
-            <svg viewBox="0 0 24 24" className="size-7" stroke="currentColor" strokeWidth="3" aria-hidden="true">
-              <motion.path d="M2 7h20" animate={auf ? { rotate: 45, y: 5 } : { rotate: 0, y: 0 }} />
-              <motion.path d="M2 17h20" animate={auf ? { rotate: -45, y: -5 } : { rotate: 0, y: 0 }} />
-            </svg>
-          </button>
+            <button
+              type="button"
+              className="grid size-12 place-items-center rounded-full lg:hidden"
+              aria-expanded={auf}
+              aria-controls="mobil"
+              aria-label={auf ? 'Menü schließen' : 'Menü öffnen'}
+              onClick={() => setAuf(!auf)}
+            >
+              <svg viewBox="0 0 24 24" className="size-6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                <motion.path d="M4 8h16" animate={auf ? { rotate: 45, y: 4 } : { rotate: 0, y: 0 }} />
+                <motion.path d="M4 16h16" animate={auf ? { rotate: -45, y: -4 } : { rotate: 0, y: 0 }} />
+              </svg>
+            </button>
+            <a href="#reservieren" onClick={() => setAuf(false)} className="knopf min-h-12 px-5 whitespace-nowrap">
+              <span className="xs:hidden">Tisch</span>
+              <span className="hidden xs:inline">Tisch anfragen</span>
+            </a>
+          </div>
         </div>
-      </div>
-      <AnimatePresence>
-        {auf && (
-          <motion.nav
-            id="mobil"
-            aria-label="Mobile Navigation"
-            className="absolute inset-x-0 top-full mt-[10px] max-h-[calc(100svh-5rem)] overflow-auto bg-gruen text-white lg:hidden"
-            initial={{ clipPath: 'inset(0 0 100% 0)' }}
-            animate={{ clipPath: 'inset(0 0 0% 0)' }}
-            exit={{ clipPath: 'inset(0 0 100% 0)' }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <ul className="wrap py-4">
-              {links.map(([t, h]) => (
-                <li key={h} className="border-b border-white/25">
-                  <a href={h} onClick={() => setAuf(false)} className="block py-3 font-display text-4xl font-semibold">
-                    {t}
+        <AnimatePresence initial={false}>
+          {auf && (
+            <motion.nav
+              id="mobil"
+              aria-label="Mobile Navigation"
+              className="overflow-hidden lg:hidden"
+              initial={{ height: 0 }}
+              animate={{ height: 'auto' }}
+              exit={{ height: 0 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <ul className="max-h-[calc(100svh-7rem)] overflow-auto px-5 pt-1 pb-5">
+                {links.map(([t, h]) => (
+                  <li key={h}>
+                    <a href={h} onClick={() => setAuf(false)} className="block py-1.5 font-display text-[1.9rem] leading-tight font-semibold tracking-tight">
+                      {t}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a href={haus.telLink} className="mt-3 block border-t border-linie pt-4 font-semibold text-gruen">
+                    Anrufen: {haus.telefon}
                   </a>
                 </li>
-              ))}
-              <li>
-                <a href={haus.telLink} className="block py-5 text-xl font-bold">
-                  Anrufen: {haus.telefon}
-                </a>
-              </li>
-            </ul>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+              </ul>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </div>
     </header>
   )
 }

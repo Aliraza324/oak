@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import { Auf } from './Bild.jsx'
 import Logo from './Logo.jsx'
 import { haus, raeume } from '../data/haus.js'
 import { chip, emailOk, feld, useAnfrage } from '../lib/anfrage.js'
@@ -13,20 +14,16 @@ const extrasListe = [
 
 const plaetze = raeume.filter((r) => !r.feier)
 
-function Wechsel({ children, className = '' }) {
+/** Wert auf der Tischkarte, der beim Ändern weiterrollt. */
+function Rolle({ children, className = '' }) {
   return (
-    <AnimatePresence mode="popLayout" initial={false}>
-      <motion.span
-        key={children}
-        className={`block ${className}`}
-        initial={{ y: '45%', opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: '-45%', opacity: 0 }}
-        transition={{ duration: 0.25 }}
-      >
-        {children}
-      </motion.span>
-    </AnimatePresence>
+    <span className={`block overflow-hidden ${className}`}>
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span key={children} className="block" initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '-100%' }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}>
+          {children}
+        </motion.span>
+      </AnimatePresence>
+    </span>
   )
 }
 
@@ -77,47 +74,47 @@ export default function Reservieren({ raum, setRaum, extras, setExtras }) {
   }
 
   return (
-    <section id="reservieren" className="overflow-x-clip bg-gruen py-16 text-white lg:py-28">
-      <div className="wrap">
-        <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[1.35fr_1fr] lg:items-end">
+    <section id="reservieren" className="panel abschnitt mt-2 bg-wald text-white lg:mt-3">
+      <div className="wrap max-sm:w-[calc(100%-1.5rem)]">
+        <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[1.5fr_1fr] lg:items-end">
           <h2 className="titel">Ihr Tisch im Eichenwald</h2>
-          <p className="max-w-[44ch] text-xl">
+          <p className="max-w-[48ch] text-lg">
             Ihre Anfrage geht direkt an uns. Fest reserviert ist, sobald wir bestätigen. Für heute rufen Sie bitte an:{' '}
-            <a href={haus.telLink} className="font-bold whitespace-nowrap underline decoration-licht decoration-2 underline-offset-4">
+            <a href={haus.telLink} className="font-semibold whitespace-nowrap underline decoration-rosa decoration-2 underline-offset-4 hover:text-rosa">
               {haus.telefon}
             </a>
           </p>
         </div>
 
-        <form noValidate onSubmit={absenden} className="mt-10 grid gap-x-16 gap-y-12 lg:mt-14 lg:grid-cols-[1.35fr_1fr]">
+        <form noValidate onSubmit={absenden} className="mt-9 grid gap-3 lg:mt-14 lg:grid-cols-[1.7fr_1fr] lg:gap-4">
           <Falle />
-          <div className="min-w-0 space-y-9">
+          <div className="min-w-0 space-y-8 rounded-karte bg-white p-5 text-wald sm:p-9 lg:p-11">
             <div className="flex items-center justify-between gap-4">
-              <span id="r-pers" className="text-xl font-bold">
+              <span id="r-pers" className="font-display text-xl font-semibold tracking-tight">
                 Personen
               </span>
               <div role="group" aria-labelledby="r-pers" className="flex items-center">
-                <button type="button" aria-label="Eine Person weniger" disabled={personen <= 1} onClick={() => setPersonen(personen - 1)} className={`${chip(false)} w-12 text-2xl`}>
+                <button type="button" aria-label="Eine Person weniger" disabled={personen <= 1} onClick={() => setPersonen(personen - 1)} className={`${chip(false)} w-11 text-xl`}>
                   −
                 </button>
-                <output aria-live="polite" className="w-20 text-center font-display text-5xl leading-none font-semibold">
+                <output aria-live="polite" className="w-16 text-center font-display text-4xl font-semibold tabular-nums">
                   {personen}
                 </output>
-                <button type="button" aria-label="Eine Person mehr" disabled={personen >= 20} onClick={() => setPersonen(personen + 1)} className={`${chip(false)} w-12 text-2xl`}>
+                <button type="button" aria-label="Eine Person mehr" disabled={personen >= 20} onClick={() => setPersonen(personen + 1)} className={`${chip(false)} w-11 text-xl`}>
                   +
                 </button>
               </div>
             </div>
             <p className="-mt-5">
               Größere Runde oder Feier?{' '}
-              <a href="#feiern" className="inline-block py-1 font-bold underline decoration-licht decoration-2 underline-offset-4">
+              <a href="#feiern" className="verweis inline-block py-1">
                 Zur Feieranfrage
               </a>
             </p>
 
             <fieldset>
-              <legend className="mb-3 text-xl font-bold">Tag</legend>
-              <div className="grid grid-cols-4 gap-1.5 xs:grid-cols-5 sm:grid-cols-7 sm:gap-2">
+              <legend className="mb-3 font-display text-xl font-semibold tracking-tight">Tag</legend>
+              <div className="grid grid-cols-4 gap-1.5 xs:grid-cols-5 sm:grid-cols-7">
                 {tage.map((t) => (
                   <button
                     key={t.id}
@@ -126,18 +123,18 @@ export default function Reservieren({ raum, setRaum, extras, setExtras }) {
                     aria-pressed={t.id === tagId}
                     aria-label={t.ruhetag ? `${t.lang}, Ruhetag` : t.lang}
                     onClick={() => setTagId(t.id)}
-                    className={`${chip(t.id === tagId)} py-2 leading-tight`}
+                    className={`${chip(t.id === tagId)} rounded-2xl! px-1! py-2!`}
                   >
-                    <span className="block text-base font-medium">{t.kurz}</span>
-                    <span className="block font-display text-3xl leading-none font-semibold">{t.zahl}</span>
-                    <span className="block text-base font-medium">{t.ruhetag ? 'Ruhetag' : t.monat}</span>
+                    <span className="block text-sm">{t.kurz}</span>
+                    <span className="block font-display text-2xl leading-tight font-semibold">{t.zahl}</span>
+                    <span className="block text-sm">{t.ruhetag ? 'Ruhetag' : t.monat}</span>
                   </button>
                 ))}
               </div>
             </fieldset>
 
             <fieldset>
-              <legend className="mb-3 text-xl font-bold">Uhrzeit</legend>
+              <legend className="mb-3 font-display text-xl font-semibold tracking-tight">Uhrzeit</legend>
               <div className="space-y-3">
                 {[
                   ['Mittags', tag.mittag],
@@ -146,10 +143,10 @@ export default function Reservieren({ raum, setRaum, extras, setExtras }) {
                   ([titel, zeiten]) =>
                     zeiten.length > 0 && (
                       <div key={titel} className="sm:flex sm:items-start sm:gap-4">
-                        <span className="mb-1.5 block w-20 shrink-0 sm:mb-0 sm:pt-3">{titel}</span>
-                        <div className="grid grow grid-cols-4 gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] sm:gap-2">
+                        <span className="mb-1.5 block w-20 shrink-0 sm:mb-0 text-base sm:pt-2.5">{titel}</span>
+                        <div className="grid grow grid-cols-4 gap-1.5 sm:grid-cols-[repeat(auto-fill,minmax(4rem,1fr))]">
                           {zeiten.map((m) => (
-                            <button key={m} type="button" aria-pressed={m === zeit} onClick={() => setZeit(m)} className={`${chip(m === zeit)} tabular-nums`}>
+                            <button key={m} type="button" aria-pressed={m === zeit} onClick={() => setZeit(m)} className={`${chip(m === zeit)} px-1! tabular-nums`}>
                               {uhr(m)}
                             </button>
                           ))}
@@ -161,10 +158,10 @@ export default function Reservieren({ raum, setRaum, extras, setExtras }) {
             </fieldset>
 
             <fieldset>
-              <legend className="mb-3 text-xl font-bold">Platzwunsch</legend>
-              <div className="flex flex-wrap gap-1.5 sm:gap-2">
+              <legend className="mb-3 font-display text-xl font-semibold tracking-tight">Platzwunsch</legend>
+              <div className="flex flex-wrap gap-1.5">
                 {['', ...plaetze.map((r) => r.id)].map((r) => (
-                  <button key={r || 'egal'} type="button" aria-pressed={raum === r} onClick={() => setRaum(r)} className={`${chip(raum === r)} px-4!`}>
+                  <button key={r || 'egal'} type="button" aria-pressed={raum === r} onClick={() => setRaum(r)} className={`${chip(raum === r)} px-5!`}>
                     {r || 'Egal'}
                   </button>
                 ))}
@@ -172,14 +169,14 @@ export default function Reservieren({ raum, setRaum, extras, setExtras }) {
             </fieldset>
 
             <fieldset>
-              <legend className="mb-2 text-xl font-bold">Gleich vorbestellen</legend>
+              <legend className="mb-1 font-display text-xl font-semibold tracking-tight">Gleich vorbestellen</legend>
               {extrasListe.map(([id, t]) => (
-                <label key={id} className="flex min-h-12 cursor-pointer items-center gap-3">
+                <label key={id} className="flex min-h-11 cursor-pointer items-center gap-3">
                   <input
                     type="checkbox"
                     checked={!!extras[id]}
                     onChange={(e) => setExtras({ ...extras, [id]: e.target.checked })}
-                    className="size-6 shrink-0 accent-licht"
+                    className="size-5 shrink-0 accent-gruen"
                   />
                   {t}
                 </label>
@@ -190,48 +187,41 @@ export default function Reservieren({ raum, setRaum, extras, setExtras }) {
               <Feld id="r-name" label="Name" autoComplete="name" className="sm:col-span-2" value={name} onChange={(e) => setName(e.target.value)} fehler={geprueft && fehlerName} />
               <Feld id="r-email" label="E-Mail" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} fehler={geprueft && fehlerEmail} />
               <Feld id="r-telefon" label="Telefon, freiwillig" type="tel" autoComplete="tel" value={telefon} onChange={(e) => setTelefon(e.target.value)} />
-              <label className="font-bold sm:col-span-2">
+              <label className="font-medium sm:col-span-2">
                 Nachricht
                 <textarea
                   rows="3"
                   value={notiz}
                   onChange={(e) => setNotiz(e.target.value)}
                   placeholder="Kinderstuhl, Geburtstag, Allergien"
-                  className={`${feld} py-3 font-normal`}
+                  className={`${feld} py-3`}
                 />
               </label>
             </div>
           </div>
 
-          {/* Tischaufsteller, Rahmen wie auf der gedruckten Karte des Hauses */}
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <div className="[perspective:1100px]">
-              <motion.div
-                className="origin-bottom bg-white p-4 text-balken shadow-[0_26px_30px_-14px_rgb(0_0_0/0.45)] sm:p-6"
-                initial={{ rotateX: -72 }}
-                whileInView={{ rotateX: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ type: 'spring', stiffness: 70, damping: 11 }}
-              >
-                <div className="relative mt-5 rounded-[2rem] border-3 border-gruen px-4 pt-14 pb-8 text-center xs:px-6">
-                  <Logo className="absolute -top-8 left-1/2 h-auto w-44 -translate-x-1/2 bg-white px-3 text-gruen xs:w-52" />
-                  <p className="text-xl">Reservierungswunsch für</p>
-                  <p className="mt-1 font-display text-4xl leading-none font-semibold break-words text-gruen xs:text-5xl">{name.trim() || 'Ihren Namen'}</p>
-                  <div className="mt-6 text-xl font-bold">
-                    <Wechsel>{tag.lang}</Wechsel>
-                    <Wechsel className="font-display text-7xl leading-none font-semibold">{uhr(zeit)}</Wechsel>
-                    <Wechsel className="mt-1">{personenText}</Wechsel>
-                  </div>
-                  <p className="mt-4 min-h-6 text-stein">
-                    {[raum, extras.gans && 'ganze Gans', extras.haxe && 'Haxe'].filter(Boolean).join(', ') || 'Platz nach Verfügbarkeit'}
-                  </p>
-                </div>
-              </motion.div>
-            </div>
-            <button type="submit" disabled={status === 'sendet'} className="mt-8 min-h-14 w-full bg-licht px-5 py-2 text-xl font-bold text-balken transition-colors hover:bg-white disabled:opacity-60">
+            <Auf className="relative rounded-karte bg-rosa px-6 py-8 text-wald sm:px-9">
+              <Logo className="h-auto w-44" />
+              <p className="mt-8">Reservierungswunsch für</p>
+              <p className="font-display text-3xl leading-tight font-semibold tracking-tight break-words">{name.trim() || 'Ihren Namen'}</p>
+              {/* Abrisskante */}
+              <div aria-hidden="true" className="-mx-6 my-7 flex items-center sm:-mx-9">
+                <span className="h-7 w-3.5 rounded-r-full bg-wald" />
+                <span className="grow border-t-2 border-dashed border-wald/40" />
+                <span className="h-7 w-3.5 rounded-l-full bg-wald" />
+              </div>
+              <Rolle className="text-xl font-medium">{tag.lang}</Rolle>
+              <Rolle className="font-display text-[clamp(4.5rem,8vw,7rem)] leading-none font-semibold tracking-[-0.05em] tabular-nums">{uhr(zeit)}</Rolle>
+              <Rolle className="mt-1 text-xl font-medium">{personenText}</Rolle>
+              <p className="mt-4 min-h-6">
+                {[raum, extras.gans && 'ganze Gans', extras.haxe && 'Haxe'].filter(Boolean).join(', ') || 'Platz nach Verfügbarkeit'}
+              </p>
+            </Auf>
+            <button type="submit" disabled={status === 'sendet'} className="knopf mt-3 min-h-16 w-full text-xl lg:mt-4">
               {status === 'sendet' ? 'Wird gesendet' : 'Tisch anfragen'}
             </button>
-            <Meldung status={status} className="bg-gruen-tief" />
+            <Meldung status={status} aufDunkel />
           </div>
         </form>
       </div>

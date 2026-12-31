@@ -24,21 +24,20 @@ export const raeume = [
     alt: 'Eingang zum Jagdzimmer mit Schriftzug in Fraktur',
   },
   {
-    id: 'Saal',
-    text: 'Im ersten Stock, unter offenem Fachwerk. Seit dem Anbau von 1994 mit noch mehr Platz für Feiern.',
-    zeichnung: 'saal',
-    feier: true,
-  },
-  {
     id: 'Biergarten',
     text: 'Er knüpft an den früheren Kaffeegarten unter Kastanien an.',
     bild: 'biergarten',
+    farbig: true,
     alt: 'Tische im Biergarten unter dichtem Blätterdach mit Lichterkette',
+  },
+  {
+    id: 'Saal',
+    text: 'Im ersten Stock, unter offenem Fachwerk. Seit dem Anbau von 1994 mit noch mehr Platz für Feiern.',
+    feier: true,
   },
   {
     id: 'Kegelbahn',
     text: 'Seit 1986 im Haus. Bahn und Tisch fragen Sie am besten zusammen an.',
-    zeichnung: 'kegelbahn',
   },
 ]
 

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { MotionConfig } from 'motion/react'
 import Kopf from './components/Kopf.jsx'
-import Fassade from './components/Fassade.jsx'
+import Auftakt from './components/Auftakt.jsx'
 import Saison from './components/Saison.jsx'
 import Karte from './components/Karte.jsx'
 import Raeume from './components/Raeume.jsx'
@@ -19,7 +19,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <Kopf />
       <main>
-        <Fassade />
+        <Auftakt />
         <Saison onGans={() => setExtras((e) => ({ ...e, gans: true }))} onKarte={() => setKategorie('saison')} />
         <Karte aktiv={kategorie} setAktiv={setKategorie} />
         <Raeume onRaum={setRaum} />

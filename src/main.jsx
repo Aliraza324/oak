@@ -1,9 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/grenze-gotisch/index.css'
-import '@fontsource/alegreya-sans/400.css'
-import '@fontsource/alegreya-sans/500.css'
-import '@fontsource/alegreya-sans/700.css'
+import '@fontsource-variable/funnel-display/index.css'
+import '@fontsource-variable/funnel-sans/index.css'
 import './index.css'
 import App from './App.jsx'
 

@@ -1,23 +1,20 @@
 import { useState } from 'react'
-import { Bild } from './Fenster.jsx'
+import { Auf, Bild } from './Bild.jsx'
 import { Falle, Feld, Meldung } from './Formular.jsx'
-import { emailOk, feld, useAnfrage } from '../lib/anfrage.js'
+import { chip, emailOk, feld, useAnfrage } from '../lib/anfrage.js'
 import { jetzt } from '../lib/zeiten.js'
 
 const anlaesse = ['Hochzeit', 'Geburtstag', 'Firmenfeier', 'Anderer Anlass']
 const orte = ['Saal', 'Jagdzimmer', 'Biergarten', 'Noch offen']
 const speisen = ['Vorschlag vom Haus', 'Schnitzel', 'Haxe', 'Gans und Ente', 'Wild', 'Braunkohl', 'Fisch', 'Vegetarisch']
 
-const knopf = (an) =>
-  `min-h-12 border-2 px-4 font-bold transition-colors ${an ? 'border-licht bg-licht text-balken' : 'border-putz/40 hover:border-licht'}`
-
 function Auswahl({ titel, liste, istAn, onWahl }) {
   return (
     <fieldset>
-      <legend className="mb-3 text-xl font-bold">{titel}</legend>
+      <legend className="mb-3 font-display text-xl font-semibold tracking-tight">{titel}</legend>
       <div className="flex flex-wrap gap-2">
         {liste.map((x) => (
-          <button key={x} type="button" aria-pressed={istAn(x)} onClick={() => onWahl(x)} className={knopf(istAn(x))}>
+          <button key={x} type="button" aria-pressed={istAn(x)} onClick={() => onWahl(x)} className={`${chip(istAn(x))} px-5!`}>
             {x}
           </button>
         ))}
@@ -78,24 +75,24 @@ export default function Feiern() {
   }
 
   return (
-    <section id="feiern" className="bg-balken py-16 text-putz lg:py-28">
-      <div className="wrap grid gap-x-16 gap-y-10 lg:grid-cols-[1fr_1.35fr]">
+    <section id="feiern" className="panel abschnitt bg-rosa">
+      <div className="wrap grid gap-x-14 gap-y-10 max-sm:w-[calc(100%-1.5rem)] lg:grid-cols-[1fr_1.25fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 className="titel text-licht">Feiern im Eichenwald</h2>
-          <p className="mt-5 max-w-[42ch] text-xl">
+          <h2 className="titel">Feiern im Eichenwald</h2>
+          <p className="mt-5 max-w-[40ch] text-xl">
             Hochzeit, runder Geburtstag oder Firmenfeier: Sagen Sie uns, was Sie vorhaben. Wir melden uns mit einem Vorschlag.
           </p>
-          <div className="mt-8 aspect-[3/2] overflow-hidden">
+          <div className="mt-8 aspect-[3/2] overflow-hidden rounded-karte">
             <Bild name="tafel" alt="Weiß eingedeckte Tafel mit einer Tasse aus dem Eichenwald" sizes="(min-width: 1024px) 40vw, 100vw" />
           </div>
         </div>
 
-        <form noValidate onSubmit={absenden} className="min-w-0 space-y-9">
+        <Auf as="form" noValidate onSubmit={absenden} className="min-w-0 space-y-8 rounded-karte bg-white p-5 sm:p-9 lg:p-11">
           <Falle />
           <div id="f-anlass">
             <Auswahl titel="Anlass" liste={anlaesse} istAn={(x) => x === anlass} onWahl={setAnlass} />
             {zeige('anlass') && (
-              <p role="alert" className="mt-2 font-bold text-licht">
+              <p role="alert" className="mt-2 text-base text-fehler">
                 {fehler.anlass}
               </p>
             )}
@@ -115,18 +112,18 @@ export default function Feiern() {
             <Feld id="f-name" label="Name" autoComplete="name" className="sm:col-span-2" value={name} onChange={(e) => setName(e.target.value)} fehler={zeige('f-name')} />
             <Feld id="f-email" label="E-Mail" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} fehler={zeige('f-email')} />
             <Feld id="f-telefon" label="Telefon, freiwillig" type="tel" autoComplete="tel" value={telefon} onChange={(e) => setTelefon(e.target.value)} />
-            <label className="font-bold sm:col-span-2">
+            <label className="font-medium sm:col-span-2">
               Weitere Wünsche
-              <textarea rows="3" value={notiz} onChange={(e) => setNotiz(e.target.value)} placeholder="Uhrzeit, Sektempfang, Allergien, Kinder" className={`${feld} py-3 font-normal`} />
+              <textarea rows="3" value={notiz} onChange={(e) => setNotiz(e.target.value)} placeholder="Uhrzeit, Sektempfang, Allergien, Kinder" className={`${feld} py-3`} />
             </label>
           </div>
           <div>
-            <button type="submit" disabled={status === 'sendet'} className="min-h-14 w-full bg-licht px-6 py-2 text-xl font-bold text-balken transition-colors hover:bg-white disabled:opacity-60 sm:w-auto">
+            <button type="submit" disabled={status === 'sendet'} className="knopf w-full sm:w-auto">
               {status === 'sendet' ? 'Wird gesendet' : 'Feier anfragen'}
             </button>
-            <Meldung status={status} className="bg-gruen" />
+            <Meldung status={status} />
           </div>
-        </form>
+        </Auf>
       </div>
     </section>
   )

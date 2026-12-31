@@ -3,11 +3,11 @@ import { haus } from '../data/haus.js'
 
 export function Feld({ id, label, fehler, className = '', ...input }) {
   return (
-    <label className={`font-bold ${className}`}>
+    <label className={`font-medium ${className}`}>
       {label}
-      <input id={id} aria-invalid={!!fehler} aria-describedby={fehler ? `${id}-fehler` : undefined} className={`${feld} h-13 font-normal`} {...input} />
+      <input id={id} aria-invalid={!!fehler} aria-describedby={fehler ? `${id}-fehler` : undefined} className={`${feld} h-13`} {...input} />
       {fehler && (
-        <span id={`${id}-fehler`} role="alert" className="mt-1.5 block text-licht">
+        <span id={`${id}-fehler`} role="alert" className="mt-1.5 block text-base text-fehler">
           {fehler}
         </span>
       )}
@@ -30,17 +30,17 @@ const texte = {
   fehler: ['Die Anfrage konnte nicht gesendet werden.', 'Ihre Angaben sind noch da. Versuchen Sie es erneut oder rufen Sie an:'],
 }
 
-export function Meldung({ status, className = '' }) {
+export function Meldung({ status, aufDunkel = false }) {
   const t = texte[status]
   return (
     <div aria-live="polite">
       {t && (
-        <div className={`mt-4 p-5 ${className}`}>
-          <p className="text-xl font-bold">{t[0]}</p>
+        <div className={`mt-4 rounded-3xl p-6 text-white ${aufDunkel ? 'bg-wald-hell' : 'bg-wald'}`}>
+          <p className="font-display text-xl font-semibold">{t[0]}</p>
           <p className="mt-1">
             {t[1]}{' '}
             {status === 'fehler' && (
-              <a href={haus.telLink} className="font-bold whitespace-nowrap underline decoration-licht decoration-2 underline-offset-4">
+              <a href={haus.telLink} className="font-semibold whitespace-nowrap underline decoration-rosa decoration-2 underline-offset-4">
                 {haus.telefon}
               </a>
             )}

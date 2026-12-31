@@ -10,8 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/grenze-gotisch": "^6.0.2",
-    "@fontsource/alegreya-sans": "^6.0.2",
+    "@fontsource-variable/funnel-display": "^6.0.1",
+    "@fontsource-variable/funnel-sans": "^6.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "motion": "^15.0.4",
     "react": "^19.3.1",
