@@ -17,9 +17,9 @@ export default function Kopf() {
   return (
     <header className="fixed inset-x-0 top-4 z-50 px-4 lg:top-6" onKeyDown={(e) => e.key === 'Escape' && setAuf(false)}>
       <div className="mx-auto max-w-[76rem] overflow-hidden rounded-[1.9rem] bg-white/96 shadow-[0_10px_40px_-12px_rgb(15_42_31/0.35)] backdrop-blur-xl">
-        <div className="flex h-15 items-center justify-between gap-2 pr-1.5 pl-5 lg:pl-7">
+        <div className="flex h-15 items-center justify-between gap-1 pr-1.5 pl-4 xs:gap-2 xs:pl-5 lg:pl-7">
           <a href="#start" className="shrink-0 text-gruen" aria-label="Zum Eichenwald, zum Seitenanfang">
-            <Logo className="h-8 w-auto xs:h-9" />
+            <Logo className="h-7 w-auto min-[22rem]:h-8 xs:h-9" />
           </a>
           <nav aria-label="Hauptnavigation" className="hidden lg:flex">
             {links.map(([t, h]) => (
@@ -28,13 +28,13 @@ export default function Kopf() {
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-1">
+          <div className="flex shrink-0 items-center gap-1">
             <a href={haus.telLink} className="mr-3 hidden text-base font-medium whitespace-nowrap hover:text-gruen xl:block">
               {haus.telefon}
             </a>
             <button
               type="button"
-              className="grid size-12 place-items-center rounded-full lg:hidden"
+              className="grid size-11 shrink-0 place-items-center rounded-full lg:hidden"
               aria-expanded={auf}
               aria-controls="mobil"
               aria-label={auf ? 'Menü schließen' : 'Menü öffnen'}
@@ -45,7 +45,7 @@ export default function Kopf() {
                 <motion.path d="M4 16h16" animate={auf ? { rotate: -45, y: -4 } : { rotate: 0, y: 0 }} />
               </svg>
             </button>
-            <a href="#reservieren" onClick={() => setAuf(false)} className="knopf min-h-12 px-5 whitespace-nowrap">
+            <a href="#reservieren" onClick={() => setAuf(false)} className="knopf min-h-12 shrink-0 px-4.5 xs:px-5 whitespace-nowrap">
               <span className="xs:hidden">Tisch</span>
               <span className="hidden xs:inline">Tisch anfragen</span>
             </a>

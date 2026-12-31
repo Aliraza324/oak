@@ -11,16 +11,16 @@ export default function Anfahrt() {
     <>
       <section id="anfahrt" className="abschnitt pt-0!">
         <div className="wrap grid gap-3 lg:grid-cols-[1.35fr_1fr] lg:gap-4">
-          <Auf className="flex flex-col justify-between gap-14 rounded-karte bg-gruen p-6 text-white sm:p-9 lg:p-12">
+          <Auf className="flex flex-col justify-between gap-14 rounded-karte bg-gruen p-6 text-white max-xs:p-5 sm:p-9 lg:p-12">
             <div>
               <h2 className="titel">Salzdahlumer Straße 313</h2>
               <p className="mt-5 text-xl">{haus.ort}</p>
             </div>
-            <div className="flex flex-wrap gap-2.5">
-              <a href={haus.route} target="_blank" rel="noreferrer" className="knopf knopf-honig">
+            <div className="flex gap-2 xs:gap-2.5">
+              <a href={haus.route} target="_blank" rel="noreferrer" className="knopf knopf-honig max-xs:grow max-xs:justify-center max-xs:px-2 max-xs:text-[0.95rem] whitespace-nowrap">
                 Route planen
               </a>
-              <a href={haus.telLink} className="inline-flex min-h-13 items-center rounded-full px-6 font-semibold ring-1 ring-white/60 transition-colors duration-200 hover:bg-white hover:text-wald">
+              <a href={haus.telLink} className="inline-flex min-h-13 items-center rounded-full px-6 max-xs:grow max-xs:justify-center max-xs:px-2 max-xs:text-[0.95rem] whitespace-nowrap font-semibold ring-1 ring-white/60 transition-colors duration-200 hover:bg-white hover:text-wald">
                 {haus.telefon}
               </a>
             </div>

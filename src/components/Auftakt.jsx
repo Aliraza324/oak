@@ -37,11 +37,11 @@ export default function Auftakt() {
           <div className="mt-5 flex flex-col gap-6 lg:mt-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="max-w-[42ch] text-lg text-white/90 lg:text-xl">Gutbürgerliche Küche im Fachwerkhaus in Mascherode. Seit 1951 in Familienbesitz.</p>
-              <div className="mt-6 flex flex-wrap gap-2.5">
-                <a href="#reservieren" className="knopf knopf-honig">
+              <div className="mt-6 flex gap-2 xs:gap-2.5">
+                <a href="#reservieren" className="knopf knopf-honig max-xs:grow max-xs:justify-center max-xs:px-2 max-xs:text-[0.95rem] whitespace-nowrap">
                   Tisch anfragen
                 </a>
-                <a href="#karte" className="inline-flex min-h-13 items-center rounded-full bg-wald/50 px-6 font-semibold ring-1 ring-white/50 backdrop-blur-md transition-colors duration-200 hover:bg-white hover:text-wald">
+                <a href="#karte" className="inline-flex min-h-13 items-center rounded-full bg-wald/50 px-6 max-xs:grow max-xs:justify-center max-xs:px-2 max-xs:text-[0.95rem] whitespace-nowrap font-semibold ring-1 ring-white/50 backdrop-blur-md transition-colors duration-200 hover:bg-white hover:text-wald">
                   Karte lesen
                 </a>
               </div>
