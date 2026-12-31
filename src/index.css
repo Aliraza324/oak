@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-gruen: #017a46;
+  --color-gruen-tief: #00502f;
+  --color-balken: #241b15;
+  --color-balken-hell: #3a2d24;
+  --color-putz: #f6f8f4;
+  --color-licht: #ffc83d;
+  --color-stein: #5d554e;
+
+  --font-display: 'Grenze Gotisch Variable', 'Alegreya Sans', serif;
+  --font-sans: 'Alegreya Sans', 'Segoe UI', sans-serif;
+
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background: var(--color-putz);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-putz text-balken font-sans text-lg leading-snug antialiased;
+    font-feature-settings: 'lnum';
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+    font-weight: 600;
+    line-height: 0.95;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-licht);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-balken);
+  }
+  ::selection {
+    background: var(--color-licht);
+    color: var(--color-balken);
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+@utility titel {
+  font-size: clamp(2.6rem, 1.7rem + 4.2vw, 5.25rem);
+}
+
+/* Klappladen: Rahmen mit Lamellen */
+@utility laden {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 0.22) 0 2px,
+      transparent 2px 9px,
+      rgb(255 255 255 / 0.12) 9px 11px
+    ),
+    var(--color-gruen);
+  border: 8px solid var(--color-gruen-tief);
+}
+
+@utility leiste-aus {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
