@@ -26,21 +26,19 @@ export const raeume = [
   {
     id: 'Saal',
     text: 'Im ersten Stock, unter offenem Fachwerk. Seit dem Anbau von 1994 mit noch mehr Platz für Feiern.',
-    bild: 'tafel',
-    alt: 'Weiß eingedeckte Tafel mit einer Tasse aus dem Eichenwald',
+    zeichnung: 'saal',
+    feier: true,
   },
   {
     id: 'Biergarten',
-    text: 'Er knüpft an den früheren Kaffeegarten unter Kastanien an. Das Bild ist eine historische Ansicht des Hauses.',
-    bild: 'lithografie',
-    alt: 'Historische Ansicht des Gasthauses mit baumbestandenem Kaffeegarten',
-    klein: true,
+    text: 'Er knüpft an den früheren Kaffeegarten unter Kastanien an.',
+    bild: 'biergarten',
+    alt: 'Tische im Biergarten unter dichtem Blätterdach mit Lichterkette',
   },
   {
     id: 'Kegelbahn',
     text: 'Seit 1986 im Haus. Bahn und Tisch fragen Sie am besten zusammen an.',
-    bild: 'bleiglas',
-    alt: 'Bleiglasfenster mit einem Mann, der ein Bierfass rollt',
+    zeichnung: 'kegelbahn',
   },
 ]
 

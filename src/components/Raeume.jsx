@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Bild, Laeden } from './Fenster.jsx'
+import { KegelbahnBild, SaalBild } from './Zeichnung.jsx'
 import { raeume } from '../data/haus.js'
 
 export default function Raeume({ onRaum }) {
@@ -15,7 +16,10 @@ export default function Raeume({ onRaum }) {
         <div className="relative aspect-[3/2] overflow-hidden border-[10px] border-balken bg-white lg:order-2 lg:border-[13px]">
           {raeume.map((r, i) => (
             <div key={r.id} className={`absolute inset-0 ${i === gezeigt ? '' : 'invisible'}`}>
-              <Bild name={r.bild} alt={r.alt} sizes="(min-width: 1024px) 50vw, 100vw" className={r.klein ? 'object-contain! p-3' : ''} />
+              {r.bild && <Bild name={r.bild} alt={r.alt} sizes="(min-width: 1024px) 50vw, 100vw" />}
+              {r.zeichnung === 'saal' && <SaalBild />}
+              {r.zeichnung === 'kegelbahn' && <KegelbahnBild />}
+              {r.zeichnung && <span className="absolute bottom-0 left-0 bg-balken px-3 py-1 font-bold text-white">Zeichnung, Foto folgt</span>}
             </div>
           ))}
           <Laeden offen={wahl === gezeigt} dauer={wahl === gezeigt ? 0.8 : 0.3} onFertig={() => setGezeigt(wahl)} />
@@ -37,11 +41,11 @@ export default function Raeume({ onRaum }) {
                   <div className="pb-5">
                     <p className="max-w-[42ch] text-xl">{raum.text}</p>
                     <a
-                      href="#reservieren"
-                      onClick={() => onRaum(raum.id)}
+                      href={raum.feier ? '#feiern' : '#reservieren'}
+                      onClick={() => !raum.feier && onRaum(raum.id)}
                       className="mt-4 inline-flex h-12 items-center bg-balken px-5 font-bold text-white transition-colors hover:bg-gruen-tief"
                     >
-                      {raum.id} anfragen
+                      {raum.feier ? 'Feier im Saal anfragen' : `${raum.id} anfragen`}
                     </a>
                   </div>
                 )}

@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import Logo from './Logo.jsx'
 import { haus, raeume } from '../data/haus.js'
+import { chip, emailOk, feld, useAnfrage } from '../lib/anfrage.js'
+import { Falle, Feld, Meldung } from './Formular.jsx'
 import { jetzt, naechsteTage, uhr } from '../lib/zeiten.js'
 
 const extrasListe = [
@@ -9,11 +11,7 @@ const extrasListe = [
   ['haxe', 'Schweinehaxe, dauert sonst ca. 35 Minuten'],
 ]
 
-const chip = (an) =>
-  `min-h-12 px-2 font-bold transition-colors disabled:text-white/45 disabled:hover:bg-transparent ${
-    an ? 'bg-licht text-balken' : 'bg-gruen-tief text-white enabled:hover:bg-balken'
-  }`
-const feld = 'mt-1.5 w-full bg-white px-4 text-balken placeholder:text-stein'
+const plaetze = raeume.filter((r) => !r.feier)
 
 function Wechsel({ children, className = '' }) {
   return (
@@ -41,54 +39,41 @@ export default function Reservieren({ raum, setRaum, extras, setExtras }) {
   const [name, setName] = useState('')
   const [telefon, setTelefon] = useState('')
   const [notiz, setNotiz] = useState('')
-  const [fehler, setFehler] = useState(false)
-  const [gesendet, setGesendet] = useState(false)
-  const [kopiert, setKopiert] = useState('')
+  const [email, setEmail] = useState('')
+  const [geprueft, setGeprueft] = useState(false)
+  const { status, senden } = useAnfrage()
 
   // Passt die Wunschzeit nicht zum Tag, gilt die nächstgelegene freie Zeit.
   const alle = [...tag.mittag, ...tag.abend]
   const zeit = alle.reduce((a, b) => (Math.abs(b - wunschzeit) < Math.abs(a - wunschzeit) ? b : a))
 
   const personenText = personen === 1 ? '1 Person' : `${personen} Personen`
-  const text = [
-    'Guten Tag,',
-    '',
-    'ich möchte gern einen Tisch anfragen:',
-    '',
-    `Tag: ${tag.lang}`,
-    `Uhrzeit: ${uhr(zeit)} Uhr`,
-    `Gäste: ${personenText}`,
-    raum ? `Platzwunsch: ${raum}` : null,
-    ...extrasListe.filter(([id]) => extras[id]).map(([, t]) => `Vorbestellung: ${t.split(', dauert')[0]}`),
-    `Name: ${name.trim()}`,
-    telefon.trim() ? `Telefon: ${telefon.trim()}` : null,
-    notiz.trim() ? `Nachricht: ${notiz.trim()}` : null,
-    '',
-    'Bitte bestätigen Sie mir kurz, ob es passt.',
-    'Vielen Dank!',
-  ]
-    .filter((zeile) => zeile !== null)
-    .join('\n')
+  const fehlerName = !name.trim() && 'Bitte tragen Sie Ihren Namen ein.'
+  const fehlerEmail = !emailOk(email) && 'Bitte geben Sie eine gültige E-Mail-Adresse ein.'
 
-  function senden(e) {
+  function absenden(e) {
     e.preventDefault()
-    if (!name.trim()) {
-      setFehler(true)
-      document.getElementById('r-name').focus()
+    setGeprueft(true)
+    if (fehlerName || fehlerEmail) {
+      document.getElementById(fehlerName ? 'r-name' : 'r-email').focus()
       return
     }
-    const betreff = `Tischanfrage ${tag.lang}, ${uhr(zeit)} Uhr, ${personenText}`
-    window.location.assign(`mailto:${haus.email}?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`)
-    setGesendet(true)
-  }
-
-  async function kopieren() {
-    try {
-      await navigator.clipboard.writeText(text)
-      setKopiert('Text kopiert')
-    } catch {
-      setKopiert('Kopieren nicht möglich, bitte anrufen')
-    }
+    senden({
+      website: e.currentTarget.elements.website.value,
+      email,
+      betreff: `Tischanfrage ${tag.lang}, ${uhr(zeit)} Uhr, ${personenText}`,
+      felder: [
+        ['Tag', tag.lang],
+        ['Uhrzeit', `${uhr(zeit)} Uhr`],
+        ['Gäste', personenText],
+        ['Platzwunsch', raum || 'egal'],
+        ['Vorbestellung', extrasListe.filter(([id]) => extras[id]).map(([, t]) => t.split(', dauert')[0]).join(', ') || 'keine'],
+        ['Name', name],
+        ['E-Mail', email],
+        ['Telefon', telefon || 'keine Angabe'],
+        ['Nachricht', notiz || 'keine'],
+      ],
+    })
   }
 
   return (
@@ -97,14 +82,15 @@ export default function Reservieren({ raum, setRaum, extras, setExtras }) {
         <div className="grid gap-x-16 gap-y-5 lg:grid-cols-[1.35fr_1fr] lg:items-end">
           <h2 className="titel">Ihr Tisch im Eichenwald</h2>
           <p className="max-w-[44ch] text-xl">
-            Stellen Sie die Anfrage hier zusammen, sie geht als E-Mail an uns. Fest reserviert ist, sobald wir bestätigen. Für heute rufen Sie bitte an:{' '}
+            Ihre Anfrage geht direkt an uns. Fest reserviert ist, sobald wir bestätigen. Für heute rufen Sie bitte an:{' '}
             <a href={haus.telLink} className="font-bold whitespace-nowrap underline decoration-licht decoration-2 underline-offset-4">
               {haus.telefon}
             </a>
           </p>
         </div>
 
-        <form noValidate onSubmit={senden} className="mt-10 grid gap-x-16 gap-y-12 lg:mt-14 lg:grid-cols-[1.35fr_1fr]">
+        <form noValidate onSubmit={absenden} className="mt-10 grid gap-x-16 gap-y-12 lg:mt-14 lg:grid-cols-[1.35fr_1fr]">
+          <Falle />
           <div className="min-w-0 space-y-9">
             <div className="flex items-center justify-between gap-4">
               <span id="r-pers" className="text-xl font-bold">
@@ -117,11 +103,17 @@ export default function Reservieren({ raum, setRaum, extras, setExtras }) {
                 <output aria-live="polite" className="w-20 text-center font-display text-5xl leading-none font-semibold">
                   {personen}
                 </output>
-                <button type="button" aria-label="Eine Person mehr" disabled={personen >= 80} onClick={() => setPersonen(personen + 1)} className={`${chip(false)} w-12 text-2xl`}>
+                <button type="button" aria-label="Eine Person mehr" disabled={personen >= 20} onClick={() => setPersonen(personen + 1)} className={`${chip(false)} w-12 text-2xl`}>
                   +
                 </button>
               </div>
             </div>
+            <p className="-mt-5">
+              Größere Runde oder Feier?{' '}
+              <a href="#feiern" className="inline-block py-1 font-bold underline decoration-licht decoration-2 underline-offset-4">
+                Zur Feieranfrage
+              </a>
+            </p>
 
             <fieldset>
               <legend className="mb-3 text-xl font-bold">Tag</legend>
@@ -171,7 +163,7 @@ export default function Reservieren({ raum, setRaum, extras, setExtras }) {
             <fieldset>
               <legend className="mb-3 text-xl font-bold">Platzwunsch</legend>
               <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                {['', ...raeume.map((r) => r.id)].map((r) => (
+                {['', ...plaetze.map((r) => r.id)].map((r) => (
                   <button key={r || 'egal'} type="button" aria-pressed={raum === r} onClick={() => setRaum(r)} className={`${chip(raum === r)} px-4!`}>
                     {r || 'Egal'}
                   </button>
@@ -195,30 +187,9 @@ export default function Reservieren({ raum, setRaum, extras, setExtras }) {
             </fieldset>
 
             <div className="grid gap-5 sm:grid-cols-2">
-              <label className="font-bold">
-                Name
-                <input
-                  id="r-name"
-                  autoComplete="name"
-                  value={name}
-                  aria-invalid={fehler}
-                  aria-describedby={fehler ? 'r-fehler' : undefined}
-                  onChange={(e) => {
-                    setName(e.target.value)
-                    setFehler(false)
-                  }}
-                  className={`${feld} h-13 font-normal`}
-                />
-                {fehler && (
-                  <span id="r-fehler" role="alert" className="mt-1.5 block text-licht">
-                    Bitte tragen Sie Ihren Namen ein.
-                  </span>
-                )}
-              </label>
-              <label className="font-bold">
-                Telefon für Rückfragen
-                <input type="tel" autoComplete="tel" value={telefon} onChange={(e) => setTelefon(e.target.value)} className={`${feld} h-13 font-normal`} />
-              </label>
+              <Feld id="r-name" label="Name" autoComplete="name" className="sm:col-span-2" value={name} onChange={(e) => setName(e.target.value)} fehler={geprueft && fehlerName} />
+              <Feld id="r-email" label="E-Mail" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} fehler={geprueft && fehlerEmail} />
+              <Feld id="r-telefon" label="Telefon, freiwillig" type="tel" autoComplete="tel" value={telefon} onChange={(e) => setTelefon(e.target.value)} />
               <label className="font-bold sm:col-span-2">
                 Nachricht
                 <textarea
@@ -257,22 +228,10 @@ export default function Reservieren({ raum, setRaum, extras, setExtras }) {
                 </div>
               </motion.div>
             </div>
-            <button type="submit" className="mt-8 min-h-14 w-full bg-licht px-5 py-2 text-xl font-bold text-balken transition-colors hover:bg-white">
-              Anfrage per E-Mail senden
+            <button type="submit" disabled={status === 'sendet'} className="mt-8 min-h-14 w-full bg-licht px-5 py-2 text-xl font-bold text-balken transition-colors hover:bg-white disabled:opacity-60">
+              {status === 'sendet' ? 'Wird gesendet' : 'Tisch anfragen'}
             </button>
-            <div aria-live="polite">
-              {gesendet && (
-                <div className="mt-4 bg-gruen-tief p-5">
-                  <p className="font-bold">Fast geschafft: Bitte schicken Sie die E-Mail in Ihrem Mailprogramm noch ab.</p>
-                  <p className="mt-2">
-                    Es hat sich nichts geöffnet? Kopieren Sie den Text und senden Sie ihn an {haus.email}.
-                  </p>
-                  <button type="button" onClick={kopieren} className="mt-2 min-h-11 font-bold underline decoration-licht decoration-2 underline-offset-4">
-                    {kopiert || 'Text kopieren'}
-                  </button>
-                </div>
-              )}
-            </div>
+            <Meldung status={status} className="bg-gruen-tief" />
           </div>
         </form>
       </div>

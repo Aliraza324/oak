@@ -7,6 +7,7 @@ const links = [
   ['Saison', '#saison'],
   ['Speisekarte', '#karte'],
   ['Räume', '#raeume'],
+  ['Feiern', '#feiern'],
   ['Geschichte', '#geschichte'],
   ['Anfahrt', '#anfahrt'],
 ]

@@ -23,7 +23,7 @@ export function Laeden({ offen, delay = 0, dauer, onFertig }) {
 }
 
 export function Bild({ name, alt, className = '', sizes = '100vw', eager = false, pos }) {
-  const einzeln = name === 'lithografie' || name === 'damals' || name === 'heute'
+  const einzeln = name === 'biergarten' || name === 'damals' || name === 'heute'
   return (
     <img
       src={`/images/${name}.webp`}

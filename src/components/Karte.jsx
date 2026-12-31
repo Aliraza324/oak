@@ -131,13 +131,7 @@ export default function Karte({ aktiv, setAktiv }) {
           <p className="sr-only" aria-live="polite">
             {gefiltert ? `${treffer} Gerichte gefunden` : kategorie.titel}
           </p>
-          <motion.div
-            key={gefiltert ? 'suche' : aktiv}
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            className="gap-x-14 xl:columns-2"
-          >
+          <div className="gap-x-14 xl:columns-2">
             {!gefiltert && kategorie.quer && (
               <div className="mb-8 break-inside-avoid border-[10px] border-balken">
                 <Bild name={kategorie.bild} alt={kategorie.alt} sizes="(min-width: 1280px) 30rem, 100vw" />
@@ -153,7 +147,7 @@ export default function Karte({ aktiv, setAktiv }) {
                 </ul>
               </div>
             ))}
-          </motion.div>
+          </div>
           {gefiltert && treffer === 0 && (
             <div className="border-t border-balken/20 py-6">
               <p className="text-xl font-bold">Dazu steht nichts auf der Karte.</p>

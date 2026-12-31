@@ -46,7 +46,7 @@ export default function Fassade() {
         <Gefach form="/" className="hidden lg:block" />
         <div className="col-span-6 flex flex-col justify-center bg-putz px-4 py-8 xs:px-6 sm:px-10 lg:py-4 xl:px-14">
           <h1 className="text-[clamp(3rem,1.2rem+9vw,6.5rem)] text-gruen lg:text-[clamp(3.6rem,min(6.2vw,10.4vh),7.5rem)]">
-            Haxe, Schnitzel und Wolters vom Fass
+            Haxe, Schnitzel und Bier vom Fass
           </h1>
           <p className="mt-4 max-w-[34ch] text-xl lg:mt-5 lg:text-[1.35rem]">
             Gutbürgerliche Küche im Fachwerkhaus in Mascherode. Seit 1951 in Familienbesitz.
