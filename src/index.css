@@ -1,18 +1,20 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-nebel: #edf1ea;
+  --color-nebel: #f7f3ea;
   --color-wald: #0f2a1f;
   --color-wald-hell: #1d4031;
   --color-gruen: #017a46;
   --color-gruen-tief: #005f36;
-  --color-rosa: #f8c8de;
-  --color-rosa-hell: #fce4ef;
+  --color-honig: #e3b565;
+  --color-rahm: #f6ebd3;
+  --color-creme: #f3e9d8;
   --color-stein: #53645a;
   --color-linie: #d8e0d5;
   --color-rand: #83968a;
   --color-fehler: #a62a35;
 
+  --font-titel: 'Fraunces Variable', Georgia, serif;
   --font-display: 'Funnel Display Variable', 'Segoe UI', sans-serif;
   --font-sans: 'Funnel Sans Variable', 'Segoe UI', sans-serif;
 
@@ -43,8 +45,9 @@
   }
   h1,
   h2 {
-    line-height: 0.96;
-    letter-spacing: -0.035em;
+    @apply font-titel;
+    line-height: 1;
+    letter-spacing: -0.025em;
   }
   p {
     text-wrap: pretty;
@@ -60,7 +63,7 @@
     outline-offset: 3px;
   }
   ::selection {
-    background: var(--color-rosa);
+    background: var(--color-honig);
     color: var(--color-wald);
   }
 }
@@ -109,8 +112,8 @@
   }
 }
 
-@utility knopf-rosa {
-  background: var(--color-rosa);
+@utility knopf-honig {
+  background: var(--color-honig);
   color: var(--color-wald);
   &:hover {
     background: white;

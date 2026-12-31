@@ -80,7 +80,7 @@ export default function Reservieren({ raum, setRaum, extras, setExtras }) {
           <h2 className="titel">Ihr Tisch im Eichenwald</h2>
           <p className="max-w-[48ch] text-lg">
             Ihre Anfrage geht direkt an uns. Fest reserviert ist, sobald wir bestätigen. Für heute rufen Sie bitte an:{' '}
-            <a href={haus.telLink} className="font-semibold whitespace-nowrap underline decoration-rosa decoration-2 underline-offset-4 hover:text-rosa">
+            <a href={haus.telLink} className="font-semibold whitespace-nowrap underline decoration-honig decoration-2 underline-offset-4 hover:text-honig">
               {haus.telefon}
             </a>
           </p>
@@ -201,7 +201,7 @@ export default function Reservieren({ raum, setRaum, extras, setExtras }) {
           </div>
 
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <Auf className="relative rounded-karte bg-rosa px-6 py-8 text-wald sm:px-9">
+            <Auf className="relative rounded-karte bg-honig px-6 py-8 text-wald sm:px-9">
               <Logo className="h-auto w-44" />
               <p className="mt-8">Reservierungswunsch für</p>
               <p className="font-display text-3xl leading-tight font-semibold tracking-tight break-words">{name.trim() || 'Ihren Namen'}</p>

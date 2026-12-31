@@ -40,7 +40,7 @@ export function Meldung({ status, aufDunkel = false }) {
           <p className="mt-1">
             {t[1]}{' '}
             {status === 'fehler' && (
-              <a href={haus.telLink} className="font-semibold whitespace-nowrap underline decoration-rosa decoration-2 underline-offset-4">
+              <a href={haus.telLink} className="font-semibold whitespace-nowrap underline decoration-honig decoration-2 underline-offset-4">
                 {haus.telefon}
               </a>
             )}

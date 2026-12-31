@@ -5,7 +5,7 @@ import { chip, emailOk, feld, useAnfrage } from '../lib/anfrage.js'
 import { jetzt } from '../lib/zeiten.js'
 
 const anlaesse = ['Hochzeit', 'Geburtstag', 'Firmenfeier', 'Anderer Anlass']
-const orte = ['Saal', 'Jagdzimmer', 'Biergarten', 'Noch offen']
+const orte = ['Saal', 'Jagdzimmer', 'Biergarten', 'Kegelbahn', 'Noch offen']
 const speisen = ['Vorschlag vom Haus', 'Schnitzel', 'Haxe', 'Gans und Ente', 'Wild', 'Braunkohl', 'Fisch', 'Vegetarisch']
 
 function Auswahl({ titel, liste, istAn, onWahl }) {
@@ -75,7 +75,7 @@ export default function Feiern() {
   }
 
   return (
-    <section id="feiern" className="panel abschnitt bg-rosa">
+    <section id="feiern" className="panel abschnitt bg-creme">
       <div className="wrap grid gap-x-14 gap-y-10 max-sm:w-[calc(100%-1.5rem)] lg:grid-cols-[1fr_1.25fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 className="titel">Feiern im Eichenwald</h2>

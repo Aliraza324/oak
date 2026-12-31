@@ -33,6 +33,9 @@ export const raeume = [
   {
     id: 'Saal',
     text: 'Im ersten Stock, unter offenem Fachwerk. Seit dem Anbau von 1994 mit noch mehr Platz für Feiern.',
+    bild: 'tafel',
+    alt: 'Weiß eingedeckte Tafel mit einer Tasse aus dem Eichenwald',
+    fotoFolgt: true,
     feier: true,
   },
   {

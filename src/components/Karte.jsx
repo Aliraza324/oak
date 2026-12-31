@@ -83,7 +83,7 @@ export default function Karte({ aktiv, setAktiv }) {
               type="button"
               aria-pressed={nurVeg}
               onClick={() => setNurVeg(!nurVeg)}
-              className={`h-13 rounded-full px-6 font-semibold transition-colors duration-200 ${nurVeg ? 'bg-gruen text-white' : 'bg-rosa hover:bg-white'}`}
+              className={`h-13 rounded-full px-6 font-semibold transition-colors duration-200 ${nurVeg ? 'bg-gruen text-white' : 'bg-honig hover:bg-white'}`}
             >
               Vegetarisch
             </button>

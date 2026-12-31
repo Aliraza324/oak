@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import '@fontsource-variable/fraunces/index.css'
 import '@fontsource-variable/funnel-display/index.css'
 import '@fontsource-variable/funnel-sans/index.css'
 import './index.css'

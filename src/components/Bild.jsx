@@ -18,17 +18,14 @@ export function Bild({ name, alt, className = '', sizes = '100vw', eager = false
   )
 }
 
-/** Kachel, die beim Scrollen leicht aufsteigt und scharf wird. */
-export function Auf({ children, delay = 0, as = 'div', ...rest }) {
+/**
+ * Blendet in 200 ms ein, kurz bevor die Kachel ins Bild kommt.
+ * Der Ausgangszustand ist sichtbar: Ohne Auslöser bleibt nie etwas versteckt.
+ */
+export function Auf({ children, as = 'div', ...rest }) {
   const Element = motion[as]
   return (
-    <Element
-      initial={{ opacity: 0, y: 36, scale: 0.98 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
-      {...rest}
-    >
+    <Element initial={false} whileInView={{ opacity: [0, 1] }} viewport={{ once: true, margin: '0px 0px 240px 0px' }} transition={{ duration: 0.2 }} {...rest}>
       {children}
     </Element>
   )

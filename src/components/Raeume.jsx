@@ -28,7 +28,7 @@ export default function Raeume({ onRaum }) {
                       sizes="(min-width: 1024px) 60vw, 100vw"
                       className={`absolute inset-0 transition-opacity duration-500 ${an ? '' : 'opacity-45'} ${r.farbig ? 'saturate-[.7]' : ''}`}
                     />
-                    <div className={`absolute inset-0 bg-linear-to-t from-wald to-transparent ${an ? 'via-wald/30 via-50%' : 'via-wald/50'}`} />
+                    <div className={`absolute inset-0 ${r.fotoFolgt ? 'bg-wald/75' : `bg-linear-to-t from-wald to-transparent ${an ? 'via-wald/30 via-50%' : 'via-wald/50'}`}`} />
                   </>
                 )}
                 <button
@@ -38,7 +38,7 @@ export default function Raeume({ onRaum }) {
                   className={`absolute inset-0 z-10 w-full text-left -outline-offset-6 ${an ? 'pointer-events-none' : ''}`}
                 >
                   <span
-                    className={`absolute font-display text-2xl font-semibold tracking-tight whitespace-nowrap transition-opacity duration-300 max-lg:top-1/2 max-lg:left-6 max-lg:-translate-y-1/2 lg:bottom-7 lg:left-1/2 lg:-translate-x-1/2 lg:rotate-180 lg:[writing-mode:vertical-rl] ${an ? 'opacity-0' : ''}`}
+                    className={`absolute font-titel text-2xl font-semibold tracking-tight whitespace-nowrap transition-opacity duration-300 max-lg:top-1/2 max-lg:left-6 max-lg:-translate-y-1/2 lg:bottom-7 lg:left-1/2 lg:-translate-x-1/2 lg:rotate-180 lg:[writing-mode:vertical-rl] ${an ? 'opacity-0' : ''}`}
                   >
                     {r.id}
                   </span>
@@ -46,14 +46,14 @@ export default function Raeume({ onRaum }) {
                 {an && (
                   <motion.div
                     className="absolute inset-x-0 bottom-0 z-20 p-6 lg:w-[34rem] lg:p-10"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.45, delay: 0.18 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 0.2 }}
                   >
-                    {!r.bild && <p className="mb-3 inline-block rounded-full bg-white/20 px-3 py-1 text-base">Foto folgt</p>}
-                    <h3 className="text-4xl lg:text-6xl">{r.id}</h3>
+                    {(r.fotoFolgt || !r.bild) && <p className="mb-3 inline-block rounded-full bg-white/20 px-3 py-1 text-base">Foto folgt</p>}
+                    <h3 className="font-titel text-4xl lg:text-6xl">{r.id}</h3>
                     <p className="mt-3 max-w-[42ch] text-lg text-white/90">{r.text}</p>
-                    <a href={r.feier ? '#feiern' : '#reservieren'} onClick={() => !r.feier && onRaum(r.id)} className="knopf knopf-rosa mt-5">
+                    <a href={r.feier ? '#feiern' : '#reservieren'} onClick={() => !r.feier && onRaum(r.id)} className="knopf knopf-honig mt-5">
                       {r.feier ? 'Feier im Saal anfragen' : `${r.id} anfragen`}
                     </a>
                   </motion.div>

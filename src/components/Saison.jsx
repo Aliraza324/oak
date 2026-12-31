@@ -26,21 +26,21 @@ export default function Saison({ onGans, onKarte }) {
             <div className="flex grow flex-wrap items-center justify-between gap-5 p-6 lg:p-8">
               <div>
                 <h3 className="text-3xl lg:text-4xl">
-                  Die ganze Gans <span className="whitespace-nowrap text-rosa">{preis(194)}</span>
+                  Die ganze Gans <span className="whitespace-nowrap text-honig">{preis(194)}</span>
                 </h3>
                 <p className="mt-2 max-w-[44ch] text-white/80">Für vier Personen, mit Apfelrotkohl und Klößen. Nur auf Vorbestellung.</p>
               </div>
-              <a href="#reservieren" onClick={onGans} className="knopf knopf-rosa">
+              <a href="#reservieren" onClick={onGans} className="knopf knopf-honig">
                 Gans zum Tisch anfragen
               </a>
             </div>
           </Auf>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 lg:gap-4">
-            {auswahl.map(([name, text, p], i) => (
-              <Auf as="li" key={name} delay={i * 0.06} className="flex flex-col justify-between gap-5 rounded-karte bg-white p-6">
+            {auswahl.map(([name, text, p]) => (
+              <Auf as="li" key={name} className="flex flex-col justify-between gap-5 rounded-karte bg-white p-6">
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="text-2xl lg:text-[1.75rem]">{name}</h3>
-                  <span className="rounded-full bg-rosa-hell px-3 py-1 text-base font-semibold whitespace-nowrap tabular-nums">{preis(p)}</span>
+                  <span className="rounded-full bg-rahm px-3 py-1 text-base font-semibold whitespace-nowrap tabular-nums">{preis(p)}</span>
                 </div>
                 <p className="text-stein">{text}</p>
               </Auf>

@@ -3,7 +3,7 @@ import { Auf } from './Bild.jsx'
 import { haus } from '../data/haus.js'
 import { jetzt, kueche, tage, uhr } from '../lib/zeiten.js'
 
-const link = 'inline-block py-1.5 font-medium underline decoration-rosa decoration-2 underline-offset-5 hover:text-rosa'
+const link = 'inline-block py-1.5 font-medium underline decoration-honig decoration-2 underline-offset-5 hover:text-honig'
 
 export default function Anfahrt() {
   const heute = jetzt().tag
@@ -17,7 +17,7 @@ export default function Anfahrt() {
               <p className="mt-5 text-xl">{haus.ort}</p>
             </div>
             <div className="flex flex-wrap gap-2.5">
-              <a href={haus.route} target="_blank" rel="noreferrer" className="knopf knopf-rosa">
+              <a href={haus.route} target="_blank" rel="noreferrer" className="knopf knopf-honig">
                 Route planen
               </a>
               <a href={haus.telLink} className="inline-flex min-h-13 items-center rounded-full px-6 font-semibold ring-1 ring-white/60 transition-colors duration-200 hover:bg-white hover:text-wald">
@@ -25,11 +25,11 @@ export default function Anfahrt() {
               </a>
             </div>
           </Auf>
-          <Auf delay={0.08} className="rounded-karte bg-white p-6 sm:p-9">
+          <Auf className="rounded-karte bg-white p-6 sm:p-9">
             <h3 className="text-3xl">Küchenzeiten</h3>
             <dl className="mt-5">
               {[1, 2, 3, 4, 5, 6, 0].map((t) => (
-                <div key={t} className={`flex flex-wrap justify-between gap-x-4 rounded-full px-4 py-2 max-xs:rounded-2xl ${t === heute ? 'bg-rosa font-semibold' : ''}`}>
+                <div key={t} className={`flex flex-wrap justify-between gap-x-4 rounded-full px-4 py-2 max-xs:rounded-2xl ${t === heute ? 'bg-honig font-semibold' : ''}`}>
                   <dt>
                     {tage[t]}
                     {t === heute && <span className="sr-only"> (heute)</span>}
